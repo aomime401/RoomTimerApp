@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- High contrast minimalist timer icon -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M45,26h18v6h-18z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,36a22,22 0 1,0 0,44a22,22 0 1,0 0,-44z"
+        android:strokeWidth="5"
+        android:strokeColor="#FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,58L54,45"
+        android:strokeWidth="5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,58L64,63"
+        android:strokeWidth="5"
+        android:strokeColor="#D50000"
+        android:strokeLineCap="round" />
+</vector>
