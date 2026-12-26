@@ -9,16 +9,31 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.roomtimer.app"
+        applicationId = "com.custom.roomtimer"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debug")
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
@@ -57,4 +72,33 @@ dependencies {
 
     testImplementation(libs.junit)
     debugImplementation(libs.androidx.ui.tooling)
+}
+
+tasks.configureEach {
+    if (name == "packageDebug") {
+        doLast {
+            val apkFile = layout.buildDirectory.file("outputs/apk/debug/app-debug.apk").get().asFile
+            val keystoreFile = file("debug.keystore")
+            val isWindows = System.getProperty("os.name").lowercase().contains("win")
+            val apksignerName = if (isWindows) "apksigner.bat" else "apksigner"
+            val apksignerFile = File(android.sdkDirectory, "build-tools/${android.buildToolsVersion}/$apksignerName")
+
+            if (apkFile.exists() && keystoreFile.exists() && apksignerFile.exists()) {
+                exec {
+                    commandLine(
+                        apksignerFile.absolutePath,
+                        "sign",
+                        "--ks", keystoreFile.absolutePath,
+                        "--ks-pass", "pass:android",
+                        "--ks-key-alias", "androiddebugkey",
+                        "--key-pass", "pass:android",
+                        "--v1-signing-enabled", "true",
+                        "--v2-signing-enabled", "true",
+                        "--v3-signing-enabled", "true",
+                        apkFile.absolutePath
+                    )
+                }
+            }
+        }
+    }
 }
